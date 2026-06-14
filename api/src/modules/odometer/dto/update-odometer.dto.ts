@@ -1,6 +1,4 @@
-import { OmitType } from "@nestjs/mapped-types";
-import { CreateOdometerDto } from "./create-odometer.dto";
+import { PartialType } from '@nestjs/mapped-types';
+import { CreateOdometerDto } from './create-odometer.dto';
 
-export class UpdateOdometerDto extends OmitType(CreateOdometerDto, [
-  "vehicleId",
-] as const) {}
+export class UpdateOdometerDto extends PartialType(CreateOdometerDto) {}

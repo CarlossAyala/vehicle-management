@@ -1,8 +1,9 @@
 import {
-  type ColumnDef,
   flexRender,
   useReactTable,
   getCoreRowModel,
+  type ColumnDef,
+  type TableOptions,
 } from "@tanstack/react-table";
 import {
   Table,
@@ -13,7 +14,9 @@ import {
   TableRow,
 } from "@/ui/table";
 
-interface DataTableProps<TData, TValue> {
+type TableOptionsProps<T> = Omit<TableOptions<T>, "getCoreRowModel">;
+
+interface DataTableProps<TData, TValue> extends TableOptionsProps<TData> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
 }
@@ -21,11 +24,13 @@ interface DataTableProps<TData, TValue> {
 export const DataTable = <TData, TValue>({
   columns,
   data,
+  ...props
 }: DataTableProps<TData, TValue>) => {
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
+    ...props,
   });
 
   return (
@@ -53,7 +58,8 @@ export const DataTable = <TData, TValue>({
           {table.getRowModel().rows.map((row) => (
             <TableRow
               key={row.id}
-              data-state={row.getIsSelected() && "selected"}
+              data-state={row.getIsSelected() ? "selected" : null}
+              onClick={row.getToggleSelectedHandler()}
             >
               {row.getVisibleCells().map((cell) => (
                 <TableCell key={cell.id}>

@@ -10,7 +10,6 @@ import {
   HttpCode,
   Query,
 } from "@nestjs/common";
-import { Permissions } from "src/common/permissions/permissions.decorator";
 import { UUIDParamPipe } from "src/common/pipes/uuid-param.pipe";
 import { GetAuth } from "../auth/auth.decorator";
 import { AuthData } from "../auth/auth.interface";
@@ -24,7 +23,6 @@ import { VehicleFiltersDto } from "./dto/vehicle-filters.dto";
 export class VehicleController {
   constructor(private readonly service: VehicleService) {}
 
-  @Permissions("VEHICLES", "CREATE")
   @Post()
   async create(
     @GetAuth() auth: AuthData,
@@ -33,13 +31,11 @@ export class VehicleController {
     return this.service.create(auth.tenantId!, createVehicleDto);
   }
 
-  @Permissions("VEHICLES", "READ")
   @Get()
   findAll(@GetAuth() auth: AuthData, @Query() filters: VehicleFiltersDto) {
     return this.service.findAll(auth.tenantId!, filters);
   }
 
-  @Permissions("VEHICLES", "READ")
   @Get(":id")
   findOne(
     @GetAuth() auth: AuthData,
@@ -48,7 +44,6 @@ export class VehicleController {
     return this.service.findOne(auth.tenantId!, id);
   }
 
-  @Permissions("VEHICLES", "UPDATE")
   @Patch(":id")
   update(
     @GetAuth() auth: AuthData,
@@ -59,7 +54,6 @@ export class VehicleController {
   }
 
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Permissions("FUEL", "DELETE")
   @Delete(":id")
   async remove(
     @GetAuth() auth: AuthData,

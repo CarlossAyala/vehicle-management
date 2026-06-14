@@ -74,4 +74,16 @@ export class VehicleService {
   async findById(id: Vehicle["id"]): Promise<Vehicle | null> {
     return this.repository.findOneBy({ id });
   }
+
+  async checkOwnership(
+    tenantId: Tenant["id"],
+    vehicleId: Vehicle["id"],
+  ): Promise<Vehicle> {
+    const vehicle = await this.findById(vehicleId);
+    if (!vehicle || vehicle.tenantId !== tenantId) {
+      throw new NotFoundException("Vehicle not found");
+    }
+
+    return vehicle;
+  }
 }

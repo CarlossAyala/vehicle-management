@@ -1,38 +1,31 @@
+import * as z from "zod";
 import type { User } from "../user/types";
 import type { Tenant } from "../tenant/types";
 import type { Vehicle } from "../vehicle/types";
-import type { Odometer } from "../odometer/types";
-
-export const OperationTypes = {
-  FUEL: "fuel",
-  ODOMETER: "odometer",
-  SERVICE: "service",
-  TRANSACTION: "transaction",
-  EXPENSE: "expense",
-  INCOME: "income",
-  VEHICLE_LIFECYCLE: "vehicle_lifecycle",
-  DRIVER_ASSIGNMENT: "driver_assignment",
-  REMINDER: "reminder",
-  CHECKLIST: "checklist",
-  ROUTE: "route",
-} as const;
-
-export type OperationType =
-  (typeof OperationTypes)[keyof typeof OperationTypes];
+import type { Item } from "../item/types";
+import {
+  createFormOperationSchema,
+  type createOperationSchema,
+  type updateOperationSchema,
+} from "./schemas";
 
 export interface Operation {
   id: string;
-  type: OperationType;
+  odometer: number;
+  description: string;
   tenantId: Tenant["id"];
   vehicleId: Vehicle["id"];
   authorId: User["id"];
   createdAt: string;
   updatedAt: string;
+
+  tenant?: Tenant;
+  vehicle?: Vehicle;
+  author?: User;
+  items?: Item[];
 }
 
-export interface BaseOperationResponse {
-  operation: Operation;
-}
-export interface OperationWithOdometerResponse extends BaseOperationResponse {
-  odometer?: Odometer;
-}
+export type CreateOperation = z.infer<typeof createOperationSchema>;
+export type UpdateOperation = z.infer<typeof updateOperationSchema>;
+
+export type CreateFormOperation = z.infer<typeof createFormOperationSchema>;

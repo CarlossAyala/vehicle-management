@@ -1,10 +1,10 @@
 import { NestFactory, Reflector } from "@nestjs/core";
-import { ConfigService } from "@nestjs/config";
 import { ClassSerializerInterceptor, ValidationPipe } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import * as cookieParser from "cookie-parser";
 import { AuthInitMiddleware } from "./common/middleware/auth-init.middleware";
-import { AppModule } from "./app.module";
 import { EnvironmentVariables } from "./config/envs";
+import { AppModule } from "./app.module";
 
 async function bootstrap() {
   // TODO: config cors to just our frontend domain

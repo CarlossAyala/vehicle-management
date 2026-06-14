@@ -10,13 +10,13 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { CreateTransactionSchema } from "@/features/transaction/types";
-import { createTransactionSchema } from "@/features/transaction/schemas";
+import type { CreateTransactionSchema } from "@/features/expense/types";
+import { createTransactionSchema } from "@/features/expense/schemas";
 import { vehiclesQuery } from "@/features/vehicle/queries";
 import { categoriesQuery } from "@/features/category/queries";
 import { vehicleSelectionColumns } from "@/features/vehicle/components/columns";
 import type { Vehicle } from "@/features/vehicle/types";
-import { useCreateTransaction } from "@/features/transaction/queries";
+import { useCreateTransaction } from "@/features/expense/queries";
 import { toast } from "sonner";
 import {
   Page,

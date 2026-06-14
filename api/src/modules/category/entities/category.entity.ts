@@ -9,10 +9,8 @@ import {
   UpdateDateColumn,
 } from "typeorm";
 import { Tenant } from "src/modules/tenants/entities/tenant.entity";
-import { OperationType } from "src/modules/operation/operation.interface";
-import { ServiceItem } from "src/modules/service/entities/service-item.entity";
-import { TransactionItem } from "src/modules/transaction/entities/transaction-item.entity";
-import { Fuel } from "src/modules/fuel/entities/fuel.entity";
+import { Item } from "src/modules/operation/entities/item.entity";
+import { CategoryFlow, CategoryType } from "../category.interface";
 
 @Entity()
 export class Category {
@@ -24,12 +22,18 @@ export class Category {
 
   @Column({
     type: "enum",
-    enum: OperationType,
+    enum: CategoryFlow,
   })
-  source: OperationType;
+  flow: CategoryFlow;
+
+  @Column({
+    type: "enum",
+    enum: CategoryType,
+  })
+  type: CategoryType;
 
   @Column({ nullable: true })
-  tenantId?: Tenant["id"];
+  tenantId: Tenant["id"] | null;
 
   @CreateDateColumn()
   createdAt: Date;
@@ -41,14 +45,8 @@ export class Category {
     onDelete: "CASCADE",
   })
   @JoinColumn({ name: "tenantId" })
-  tenant?: Tenant;
+  tenant: Tenant;
 
-  @OneToMany(() => Fuel, (fuel) => fuel.category)
-  fuels: Fuel[];
-
-  @OneToMany(() => ServiceItem, (item) => item.category)
-  serviceItems: ServiceItem[];
-
-  @OneToMany(() => TransactionItem, (item) => item.category)
-  transactionItems: TransactionItem[];
+  @OneToMany(() => Item, (item) => item.category)
+  items: Item[];
 }

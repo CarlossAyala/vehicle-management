@@ -1,15 +1,32 @@
+import {
+  ArrayMinSize,
+  IsArray,
+  IsInt,
+  IsOptional,
+  IsString,
+  IsUUID,
+  ValidateNested,
+} from "class-validator";
 import { Type } from "class-transformer";
-import { IsObject, IsOptional, IsUUID, ValidateNested } from "class-validator";
-import { OdometerDto } from "src/modules/odometer/dto/odometer.dto";
 import { Vehicle } from "src/modules/vehicle/entities/vehicle.entity";
+import { CreateItemDto } from "./create-item.dto";
 
 export class CreateOperationDto {
   @IsUUID()
-  vehicleId: Vehicle["id"];
-
-  @ValidateNested()
-  @Type(() => OdometerDto)
-  @IsObject()
   @IsOptional()
-  odometer?: OdometerDto;
+  vehicleId?: Vehicle["id"];
+
+  @IsInt()
+  @IsOptional()
+  odometer?: number;
+
+  @IsString()
+  description: string = "";
+
+  @Type(() => CreateItemDto)
+  @ValidateNested({ each: true })
+  @ArrayMinSize(1)
+  @IsArray()
+  @IsOptional()
+  items?: CreateItemDto[];
 }

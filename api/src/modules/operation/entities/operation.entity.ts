@@ -1,21 +1,17 @@
 import {
-  Entity,
-  PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
-  UpdateDateColumn,
-  OneToOne,
+  Entity,
   JoinColumn,
   ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
 } from "typeorm";
 import { Tenant } from "src/modules/tenants/entities/tenant.entity";
 import { User } from "src/modules/user/entities/user.entity";
 import { Vehicle } from "src/modules/vehicle/entities/vehicle.entity";
-import { Odometer } from "src/modules/odometer/entities/odometer.entity";
-import { Service } from "src/modules/service/entities/service.entity";
-import { Fuel } from "src/modules/fuel/entities/fuel.entity";
-import { Transaction } from "src/modules/transaction/entities/transaction.entity";
-import { OperationType } from "../operation.interface";
+import { Item } from "./item.entity";
 
 @Entity()
 export class Operation {
@@ -23,16 +19,20 @@ export class Operation {
   id: string;
 
   @Column({
-    type: "enum",
-    enum: OperationType,
+    nullable: true,
   })
-  type: OperationType;
+  odometer?: number;
+
+  @Column()
+  description: string;
 
   @Column()
   tenantId: Tenant["id"];
 
-  @Column()
-  vehicleId: Vehicle["id"];
+  @Column({
+    nullable: true,
+  })
+  vehicleId?: Vehicle["id"];
 
   @Column()
   authorId: User["id"];
@@ -61,23 +61,6 @@ export class Operation {
   @JoinColumn({ name: "authorId" })
   author: User;
 
-  @OneToOne(() => Odometer, (odometer) => odometer.operation, {
-    onDelete: "CASCADE",
-  })
-  odometer: Odometer;
-
-  @OneToOne(() => Service, (service) => service.operation, {
-    onDelete: "CASCADE",
-  })
-  service: Service;
-
-  @OneToOne(() => Fuel, (fuel) => fuel.operation, {
-    onDelete: "CASCADE",
-  })
-  fuel: Fuel;
-
-  @OneToOne(() => Transaction, (transaction) => transaction.operation, {
-    onDelete: "CASCADE",
-  })
-  transaction: Transaction;
+  @OneToMany(() => Item, (item) => item.operation)
+  items: Item[];
 }

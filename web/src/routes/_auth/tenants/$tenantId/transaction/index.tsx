@@ -2,11 +2,8 @@ import { useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
-import { transactionsQuery } from "@/features/transaction/queries";
-import type {
-  Transaction,
-  TransactionItem,
-} from "@/features/transaction/types";
+import { transactionsQuery } from "@/features/expense/queries";
+import type { Transaction, TransactionItem } from "@/features/expense/types";
 import { VehicleCell } from "@/features/vehicle/components/vehicle-cell";
 import { UserCell } from "@/features/user/components/user-cell";
 import { Button } from "@/ui/button";

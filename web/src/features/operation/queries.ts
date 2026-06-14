@@ -1,7 +1,11 @@
-import { queryOptions, skipToken } from "@tanstack/react-query";
+import {
+  queryOptions,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
 import type { Tenant } from "../tenant/types";
-import type { Operation, OperationType } from "./types";
-import { getAll, getEntity, getOne, stats } from "./api";
+import type { Operation } from "./types";
+import { create, getAll, getOne } from "./api";
 
 export const operationKeys = {
   key: (tenantId: Tenant["id"]) => {
@@ -10,25 +14,14 @@ export const operationKeys = {
   lists: (tenantId: Tenant["id"]) => {
     return [...operationKeys.key(tenantId), "list"] as const;
   },
-  list: (
-    tenantId: Tenant["id"],
-    filters: {
-      type?: OperationType[];
-    },
-  ) => {
+  list: (tenantId: Tenant["id"], filters: object) => {
     return [...operationKeys.lists(tenantId), filters] as const;
   },
   details: (tenantId: Tenant["id"]) => {
     return [...operationKeys.key(tenantId), "details"] as const;
   },
-  detail: (tenantId: Tenant["id"], id?: Operation["id"]) => {
+  detail: (tenantId: Tenant["id"], id: Operation["id"]) => {
     return [...operationKeys.details(tenantId), id] as const;
-  },
-  entity: (tenantId: Tenant["id"], id: Operation["id"]) => {
-    return [...operationKeys.detail(tenantId, id), "entity"] as const;
-  },
-  stats: (tenantId: Tenant["id"]) => {
-    return [...operationKeys.key(tenantId), "stats"] as const;
   },
 };
 
@@ -42,29 +35,27 @@ export const operationsQuery = (
   });
 };
 
-export const operationQuery = (
-  tenantId: Tenant["id"],
-  id?: Operation["id"],
-) => {
+export const operationQuery = (tenantId: Tenant["id"], id: Operation["id"]) => {
   return queryOptions({
     queryKey: operationKeys.detail(tenantId, id),
-    queryFn: id ? getOne : skipToken,
+    queryFn: getOne,
   });
 };
 
-export const operationEntityQuery = (
-  tenantId: Tenant["id"],
-  id: Operation["id"],
-) => {
-  return queryOptions({
-    queryKey: operationKeys.entity(tenantId, id),
-    queryFn: getEntity,
-  });
-};
+export const useCreateOperation = () => {
+  const query = useQueryClient();
 
-export const operationStatsQuery = (tenantId: Tenant["id"]) => {
-  return queryOptions({
-    queryKey: operationKeys.stats(tenantId),
-    queryFn: stats,
+  return useMutation({
+    mutationFn: create,
+    onSuccess: (operation, { tenantId }) => {
+      query.setQueryData(
+        operationKeys.detail(tenantId, operation.id),
+        operation,
+      );
+
+      return query.invalidateQueries({
+        queryKey: operationKeys.lists(tenantId),
+      });
+    },
   });
 };

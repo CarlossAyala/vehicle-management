@@ -10,7 +10,6 @@ import {
   HttpStatus,
   HttpCode,
 } from "@nestjs/common";
-import { Permissions } from "src/common/permissions/permissions.decorator";
 import { GetAuth } from "../auth/auth.decorator";
 import { AuthData } from "../auth/auth.interface";
 import { CreateCategoryDto } from "./dto/create-category.dto";
@@ -23,7 +22,6 @@ import { UUIDParamPipe } from "src/common/pipes/uuid-param.pipe";
 export class CategoryController {
   constructor(private readonly categoryService: CategoryService) {}
 
-  @Permissions("CATEGORIES", "CREATE")
   @Post()
   create(
     @GetAuth() auth: AuthData,
@@ -32,13 +30,11 @@ export class CategoryController {
     return this.categoryService.create(auth.tenantId!, dto);
   }
 
-  @Permissions("CATEGORIES", "READ")
   @Get()
   findAll(@GetAuth() auth: AuthData): Promise<Category[]> {
     return this.categoryService.findAll(auth.tenantId!);
   }
 
-  @Permissions("CATEGORIES", "READ")
   @Get(":id")
   findOne(
     @GetAuth() auth: AuthData,
@@ -47,7 +43,6 @@ export class CategoryController {
     return this.categoryService.findOne(auth.tenantId!, id);
   }
 
-  @Permissions("CATEGORIES", "UPDATE")
   @Patch(":id")
   update(
     @GetAuth() auth: AuthData,
@@ -58,7 +53,6 @@ export class CategoryController {
   }
 
   @HttpCode(HttpStatus.NO_CONTENT)
-  @Permissions("CATEGORIES", "DELETE")
   @Delete(":id")
   remove(
     @GetAuth() auth: AuthData,

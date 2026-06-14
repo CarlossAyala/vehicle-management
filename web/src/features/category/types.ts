@@ -1,13 +1,28 @@
-import type { OperationType } from "../operation/types";
 import type { Tenant } from "../tenant/types";
 
-// TODO: move this to features/operation
+export const CategoryFlows = {
+  EXPENSE: "expense",
+  INCOME: "income",
+} as const;
+
+export const CategoryTypes = {
+  FUEL: "fuel",
+  SERVICE: "service",
+  EXPENSE: "expense",
+  INCOME: "income",
+} as const;
+
+export type CategoryFlow = (typeof CategoryFlows)[keyof typeof CategoryFlows];
+export type CategoryType = (typeof CategoryTypes)[keyof typeof CategoryTypes];
 
 export interface Category {
   id: string;
   name: string;
-  source: OperationType;
+  flow: CategoryFlow;
+  type: CategoryType;
   tenantId: Tenant["id"];
   createdAt: string;
   updatedAt: string;
+
+  tenant?: Tenant;
 }

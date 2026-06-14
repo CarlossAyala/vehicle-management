@@ -5,12 +5,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { GaugeIcon } from "lucide-react";
 import {
-  odometerQuery,
   useRemoveOdometer,
   useUpdateOdometer,
 } from "@/features/odometer/queries";
-import { updateOdometerSchema } from "@/features/odometer/schemas";
-import type { UpdateOdometerSchema } from "@/features/odometer/types";
 import { VehicleInfo } from "@/features/vehicle/components/vehicle-info";
 import { queryClient } from "@/lib/utils";
 import {
@@ -42,7 +39,7 @@ export const Route = createFileRoute(
 )({
   component: RouteComponent,
   beforeLoad: ({ params: { tenantId, odometerId } }) => {
-    return queryClient.ensureQueryData(odometerQuery(tenantId, odometerId));
+    // return queryClient.ensureQueryData(odometerQuery(tenantId, odometerId));
   },
 });
 

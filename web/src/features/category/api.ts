@@ -4,7 +4,7 @@ import type { Category } from "./types";
 import type { categoryKeys } from "./queries";
 
 export const getAll = async ({
-  queryKey: [, { tenantId }, , _filters],
+  queryKey: [, { tenantId }],
 }: QueryFunctionContext<ReturnType<(typeof categoryKeys)["list"]>>): Promise<
   Category[]
 > => {

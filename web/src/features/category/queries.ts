@@ -1,8 +1,7 @@
 import { queryOptions, skipToken } from "@tanstack/react-query";
 import type { Tenant } from "../tenant/types";
-import type { Category } from "./types";
+import { CategoryTypes, type Category } from "./types";
 import { getAll, getOne } from "./api";
-import { OperationTypes, type OperationType } from "../operation/types";
 
 export const categoryKeys = {
   key: (tenantId: Tenant["id"]) => {
@@ -28,7 +27,7 @@ export const fuelCategoriesQuery = (tenantId: Tenant["id"]) => {
     queryFn: getAll,
     select: (categories) => {
       return categories.filter(
-        (category) => category.source === OperationTypes.FUEL,
+        (category) => category.type === CategoryTypes.FUEL,
       );
     },
   });
@@ -36,7 +35,7 @@ export const fuelCategoriesQuery = (tenantId: Tenant["id"]) => {
 
 export const categoriesQuery = (
   tenantId: Tenant["id"],
-  type?: OperationType,
+  type?: Category["type"],
 ) => {
   return queryOptions({
     queryKey: categoryKeys.list(tenantId),
@@ -44,7 +43,7 @@ export const categoriesQuery = (
     select: (categories) => {
       if (!type) return categories;
 
-      return categories.filter((category) => category.source === type);
+      return categories.filter((category) => category.type === type);
     },
   });
 };

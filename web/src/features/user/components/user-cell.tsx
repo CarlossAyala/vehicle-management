@@ -1,29 +1,22 @@
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { profileQuery } from "@/features/auth/queries";
 import type { Tenant } from "@/features/tenant/types";
-import { operationQuery } from "@/features/operation/queries";
-import type { Operation } from "@/features/operation/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/ui/avatar";
 import { Button } from "@/ui/button";
 import type { User } from "../types";
 import { userQuery } from "../queries";
-import { profileQuery } from "@/features/auth/queries";
 
 // TODO: add a section to view tenant members and member details
 export const UserCell = ({
   tenantId,
-  operationId,
   userId,
 }: {
   tenantId: Tenant["id"];
-  operationId?: Operation["id"];
-  userId?: User["id"];
+  userId: User["id"];
 }) => {
   const { data: auth } = useSuspenseQuery(profileQuery);
 
-  const operation = useQuery(operationQuery(tenantId, operationId));
-  const user = useQuery(
-    userQuery(tenantId, userId ? userId : operation.data?.authorId),
-  );
+  const user = useQuery(userQuery(tenantId, userId));
 
   return user.isPending ? (
     "Loading..."

@@ -4,7 +4,6 @@ import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { categoriesQuery } from "@/features/category/queries";
-import { odometerOperationQuery } from "@/features/odometer/queries";
 import type { UpdateServiceSchema } from "@/features/service/types";
 import { updateServiceSchema } from "@/features/service/schemas";
 import {
@@ -55,14 +54,10 @@ export const Route = createFileRoute(
 )({
   component: RouteComponent,
   beforeLoad: async ({ params: { tenantId, serviceId } }) => {
-    const service = await queryClient.ensureQueryData(
-      serviceQuery(tenantId, serviceId),
-    );
+    // TODO: check resource at top level
+    await queryClient.ensureQueryData(serviceQuery(tenantId, serviceId));
 
     return Promise.all([
-      queryClient.ensureQueryData(
-        odometerOperationQuery(tenantId, service.operationId),
-      ),
       queryClient.ensureQueryData(categoriesQuery(tenantId)),
     ]);
   },
@@ -74,9 +69,7 @@ function RouteComponent() {
   const navigate = Route.useNavigate();
 
   const { data: service } = useSuspenseQuery(serviceQuery(tenantId, serviceId));
-  const { data: odometer } = useSuspenseQuery(
-    odometerOperationQuery(tenantId, service.operationId),
-  );
+
   const { data: categories } = useSuspenseQuery(
     categoriesQuery(tenantId, "service"),
   );
@@ -88,7 +81,6 @@ function RouteComponent() {
         description: service.description,
       },
       items: service.items,
-      odometer,
     }),
     mode: "onSubmit",
   });
@@ -101,8 +93,6 @@ function RouteComponent() {
   const remove = useRemoveService();
 
   const onSubmit = (values: UpdateServiceSchema) => {
-    if (!values.odometer?.value) values.odometer = undefined;
-
     update.mutate(
       { tenantId, id: serviceId, values },
       {

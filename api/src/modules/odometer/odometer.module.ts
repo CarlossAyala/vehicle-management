@@ -1,19 +1,12 @@
-import { forwardRef, Module } from "@nestjs/common";
-import { TypeOrmModule } from "@nestjs/typeorm";
-import { PaginationModule } from "src/common/pagination/pagination.module";
+import { Module } from "@nestjs/common";
 import { OperationModule } from "../operation/operation.module";
-import { Odometer } from "./entities/odometer.entity";
+import { VehicleModule } from "../vehicle/vehicle.module";
 import { OdometerService } from "./odometer.service";
 import { OdometerController } from "./odometer.controller";
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([Odometer]),
-    forwardRef(() => OperationModule),
-    PaginationModule,
-  ],
+  imports: [OperationModule, VehicleModule],
   controllers: [OdometerController],
   providers: [OdometerService],
-  exports: [OdometerService],
 })
 export class OdometerModule {}

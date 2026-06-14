@@ -4,14 +4,13 @@ import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { categoriesQuery } from "@/features/category/queries";
-import { odometerOperationQuery } from "@/features/odometer/queries";
 import {
   transactionQuery,
   useRemoveTransaction,
   useUpdateTransaction,
-} from "@/features/transaction/queries";
-import type { UpdateTransactionSchema } from "@/features/transaction/types";
-import { updateTransactionSchema } from "@/features/transaction/schemas";
+} from "@/features/expense/queries";
+import type { UpdateTransactionSchema } from "@/features/expense/types";
+import { updateTransactionSchema } from "@/features/expense/schemas";
 import { queryClient } from "@/lib/utils";
 import {
   Page,
@@ -67,14 +66,12 @@ export const Route = createFileRoute(
 )({
   component: RouteComponent,
   beforeLoad: async ({ params: { tenantId, transactionId } }) => {
-    const transaction = await queryClient.ensureQueryData(
+    // TODO: check resource at top level
+    await queryClient.ensureQueryData(
       transactionQuery(tenantId, transactionId),
     );
 
     return Promise.all([
-      queryClient.ensureQueryData(
-        odometerOperationQuery(tenantId, transaction.operationId),
-      ),
       queryClient.ensureQueryData(categoriesQuery(tenantId)),
     ]);
   },
@@ -88,19 +85,15 @@ function RouteComponent() {
   const { data: transaction } = useSuspenseQuery(
     transactionQuery(tenantId, transactionId),
   );
-  const { data: odometer } = useSuspenseQuery(
-    odometerOperationQuery(tenantId, transaction.operationId),
-  );
 
   const form = useForm<UpdateTransactionSchema>({
-    resolver: zodResolver(updateTransactionSchema),
+    // resolver: zodResolver(updateTransactionSchema),
     values: updateTransactionSchema.parse({
       transaction: {
         type: transaction.type,
         description: transaction.description,
       },
       items: transaction.items,
-      odometer,
     }),
   });
   const items = useFieldArray({

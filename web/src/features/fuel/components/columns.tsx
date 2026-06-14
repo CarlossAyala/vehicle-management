@@ -1,61 +1,75 @@
 import type { ColumnDef } from "@tanstack/react-table";
+import { MoveUpRightIcon } from "lucide-react";
 import { UserCell } from "@/features/user/components/user-cell";
 import type { Tenant } from "@/features/tenant/types";
-import { CategoryCell } from "@/features/category/components/category-cell";
 import { VehicleCell } from "@/features/vehicle/components/vehicle-cell";
-import type { Fuel } from "../types";
+import type { Operation } from "@/features/operation/types";
 import { Formatter } from "@/lib/formatter";
-import { MoveUpRightIcon } from "lucide-react";
 import { Button } from "@/ui/button";
-import { Link } from "@tanstack/react-router";
 
-export const getFuelColumns = (tenantId: Tenant["id"]): ColumnDef<Fuel>[] => {
+export const getFuelColumns = (
+  tenantId: Tenant["id"],
+): ColumnDef<Operation>[] => {
   return [
     {
-      accessorKey: "operationId",
+      id: "vehicle",
       header: "Vehicle",
       cell: (props) => {
-        const { operationId } = props.row.original;
+        const { id } = props.row.original;
 
-        return <VehicleCell tenantId={tenantId} operationId={operationId} />;
+        return <VehicleCell tenantId={tenantId} operationId={id} />;
       },
     },
     {
       id: "author",
       header: "Author",
       cell: (props) => {
-        const { operationId } = props.row.original;
+        const { id } = props.row.original;
 
-        return <UserCell tenantId={tenantId} operationId={operationId} />;
+        return <UserCell tenantId={tenantId} operationId={id} />;
       },
     },
     {
-      accessorKey: "quantity",
+      id: "quantity",
       header: "Qty",
-      cell: (props) => (
-        <h3 className="text-foreground text-sm/tight">
-          {Formatter.litres(props.row.original.quantity)}
-        </h3>
-      ),
-    },
-    {
-      accessorKey: "amount",
-      header: "Total",
-      cell: (props) => (
-        <h3 className="text-foreground text-sm/tight">
-          {Formatter.currency(props.row.original.amount)}
-        </h3>
-      ),
-    },
-    {
-      accessorKey: "categoryId",
-      header: "Type",
       cell: (props) => {
-        const { categoryId } = props.row.original;
+        const quantity = props.row.original.items?.reduce(
+          (acc, curr) => acc + curr.quantity,
+          0,
+        );
 
-        return <CategoryCell tenantId={tenantId} categoryId={categoryId} />;
+        return (
+          <h3 className="text-foreground text-sm/tight">
+            {Formatter.litres(quantity!)}
+          </h3>
+        );
       },
     },
+    {
+      id: "total",
+      header: "Total",
+      cell: (props) => {
+        const total = props.row.original.items?.reduce(
+          (acc, curr) => acc + curr.total,
+          0,
+        );
+
+        return (
+          <h3 className="text-foreground text-sm/tight">
+            {Formatter.currency(total!)}
+          </h3>
+        );
+      },
+    },
+    // {
+    //   accessorKey: "categoryId",
+    //   header: "Type",
+    //   cell: (props) => {
+    //     const { categoryId } = props.row.original;
+
+    //     return <CategoryCell tenantId={tenantId} categoryId={categoryId} />;
+    //   },
+    // },
     {
       accessorKey: "createdAt",
       header: "Date",
@@ -75,20 +89,17 @@ export const getFuelColumns = (tenantId: Tenant["id"]): ColumnDef<Fuel>[] => {
     },
     {
       id: "actions",
-      cell: (props) => {
+      cell: () => {
         return (
           <div className="flex justify-end gap-2">
-            <Button asChild variant="ghost" size="icon">
-              <Link
-                to="/tenants/$tenantId/fuel/$fuelId"
-                params={{
-                  tenantId,
-                  fuelId: props.row.original.id,
-                }}
-                target="_blank"
-              >
-                <MoveUpRightIcon className="size-4" />
-              </Link>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => {
+                alert("#TODO: add operation details section");
+              }}
+            >
+              <MoveUpRightIcon className="size-4" />
             </Button>
           </div>
         );

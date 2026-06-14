@@ -9,7 +9,6 @@ import {
   Res,
 } from "@nestjs/common";
 import { Response } from "express";
-import { Permissions } from "src/common/permissions/permissions.decorator";
 import { UUIDParamPipe } from "src/common/pipes/uuid-param.pipe";
 import { AuthData } from "../auth/auth.interface";
 import {
@@ -21,26 +20,23 @@ import {
 import { AUTH_COOKIE_CONFIG, AUTH_COOKIE_NAME } from "../auth/auth.constants";
 import { Invitation } from "./entities/invitation.entity";
 import { CreateInvitationDto } from "./dto/create-invitation.dto";
-import { InvitationService } from "./invitation.service";
 import { AcceptInvitationDto } from "./dto/accept-invitation.dto";
+import { InvitationService } from "./invitation.service";
 
 @Controller("invitations")
 export class InvitationController {
   constructor(private readonly service: InvitationService) {}
 
-  @Permissions("INVITATION", "CREATE")
   @Post()
   create(@GetAuth() auth: AuthData, @Body() dto: CreateInvitationDto) {
     return this.service.create(auth.tenantId!, auth.userId!, dto);
   }
 
-  @Permissions("INVITATION", "READ")
   @Get("tenant")
   findAllTenant(@GetAuth() auth: AuthData) {
     return this.service.findAllTenant(auth.tenantId!);
   }
 
-  @Permissions("INVITATION", "READ")
   @SkipAuthTenant()
   @Get("me")
   findAllUser(@GetAuth() auth: AuthData) {
@@ -101,7 +97,6 @@ export class InvitationController {
     return this.service.reject(auth.userId!, id);
   }
 
-  @Permissions("INVITATION", "DELETE")
   @Delete(":id")
   remove(
     @GetAuth() auth: AuthData,

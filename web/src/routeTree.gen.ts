@@ -20,6 +20,7 @@ import { Route as AuthInvitationsIndexRouteImport } from './routes/_auth/invitat
 import { Route as AuthTenantsTenantIdRouteRouteImport } from './routes/_auth/tenants/$tenantId/route'
 import { Route as AuthTenantsTenantIdIndexRouteImport } from './routes/_auth/tenants/$tenantId/index'
 import { Route as AuthTenantsTenantIdSettingsRouteImport } from './routes/_auth/tenants/$tenantId/settings'
+import { Route as AuthTenantsTenantIdFuelRouteRouteImport } from './routes/_auth/tenants/$tenantId/fuel/route'
 import { Route as AuthTenantsTenantIdVehiclesIndexRouteImport } from './routes/_auth/tenants/$tenantId/vehicles/index'
 import { Route as AuthTenantsTenantIdTransactionIndexRouteImport } from './routes/_auth/tenants/$tenantId/transaction/index'
 import { Route as AuthTenantsTenantIdServiceIndexRouteImport } from './routes/_auth/tenants/$tenantId/service/index'
@@ -32,10 +33,10 @@ import { Route as AuthTenantsTenantIdTransactionCreateRouteImport } from './rout
 import { Route as AuthTenantsTenantIdTransactionTransactionIdRouteImport } from './routes/_auth/tenants/$tenantId/transaction/$transactionId'
 import { Route as AuthTenantsTenantIdServiceCreateRouteImport } from './routes/_auth/tenants/$tenantId/service/create'
 import { Route as AuthTenantsTenantIdServiceServiceIdRouteImport } from './routes/_auth/tenants/$tenantId/service/$serviceId'
+import { Route as AuthTenantsTenantIdOperationCreateRouteImport } from './routes/_auth/tenants/$tenantId/operation/create'
 import { Route as AuthTenantsTenantIdOdometerCreateRouteImport } from './routes/_auth/tenants/$tenantId/odometer/create'
 import { Route as AuthTenantsTenantIdOdometerOdometerIdRouteImport } from './routes/_auth/tenants/$tenantId/odometer/$odometerId'
 import { Route as AuthTenantsTenantIdFuelCreateRouteImport } from './routes/_auth/tenants/$tenantId/fuel/create'
-import { Route as AuthTenantsTenantIdFuelFuelIdRouteImport } from './routes/_auth/tenants/$tenantId/fuel/$fuelId'
 import { Route as AuthTenantsTenantIdVehiclesVehicleIdIndexRouteImport } from './routes/_auth/tenants/$tenantId/vehicles/$vehicleId/index'
 
 const GuestRoute = GuestRouteImport.update({
@@ -94,6 +95,12 @@ const AuthTenantsTenantIdSettingsRoute =
     path: '/settings',
     getParentRoute: () => AuthTenantsTenantIdRouteRoute,
   } as any)
+const AuthTenantsTenantIdFuelRouteRoute =
+  AuthTenantsTenantIdFuelRouteRouteImport.update({
+    id: '/fuel',
+    path: '/fuel',
+    getParentRoute: () => AuthTenantsTenantIdRouteRoute,
+  } as any)
 const AuthTenantsTenantIdVehiclesIndexRoute =
   AuthTenantsTenantIdVehiclesIndexRouteImport.update({
     id: '/vehicles/',
@@ -132,9 +139,9 @@ const AuthTenantsTenantIdMembersIndexRoute =
   } as any)
 const AuthTenantsTenantIdFuelIndexRoute =
   AuthTenantsTenantIdFuelIndexRouteImport.update({
-    id: '/fuel/',
-    path: '/fuel/',
-    getParentRoute: () => AuthTenantsTenantIdRouteRoute,
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthTenantsTenantIdFuelRouteRoute,
   } as any)
 const AuthTenantsTenantIdVehiclesCreateRoute =
   AuthTenantsTenantIdVehiclesCreateRouteImport.update({
@@ -166,6 +173,12 @@ const AuthTenantsTenantIdServiceServiceIdRoute =
     path: '/service/$serviceId',
     getParentRoute: () => AuthTenantsTenantIdRouteRoute,
   } as any)
+const AuthTenantsTenantIdOperationCreateRoute =
+  AuthTenantsTenantIdOperationCreateRouteImport.update({
+    id: '/operation/create',
+    path: '/operation/create',
+    getParentRoute: () => AuthTenantsTenantIdRouteRoute,
+  } as any)
 const AuthTenantsTenantIdOdometerCreateRoute =
   AuthTenantsTenantIdOdometerCreateRouteImport.update({
     id: '/odometer/create',
@@ -180,15 +193,9 @@ const AuthTenantsTenantIdOdometerOdometerIdRoute =
   } as any)
 const AuthTenantsTenantIdFuelCreateRoute =
   AuthTenantsTenantIdFuelCreateRouteImport.update({
-    id: '/fuel/create',
-    path: '/fuel/create',
-    getParentRoute: () => AuthTenantsTenantIdRouteRoute,
-  } as any)
-const AuthTenantsTenantIdFuelFuelIdRoute =
-  AuthTenantsTenantIdFuelFuelIdRouteImport.update({
-    id: '/fuel/$fuelId',
-    path: '/fuel/$fuelId',
-    getParentRoute: () => AuthTenantsTenantIdRouteRoute,
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => AuthTenantsTenantIdFuelRouteRoute,
   } as any)
 const AuthTenantsTenantIdVehiclesVehicleIdIndexRoute =
   AuthTenantsTenantIdVehiclesVehicleIdIndexRouteImport.update({
@@ -205,18 +212,19 @@ export interface FileRoutesByFullPath {
   '/tenants/$tenantId': typeof AuthTenantsTenantIdRouteRouteWithChildren
   '/invitations': typeof AuthInvitationsIndexRoute
   '/tenants': typeof AuthTenantsIndexRoute
+  '/tenants/$tenantId/fuel': typeof AuthTenantsTenantIdFuelRouteRouteWithChildren
   '/tenants/$tenantId/settings': typeof AuthTenantsTenantIdSettingsRoute
   '/tenants/$tenantId/': typeof AuthTenantsTenantIdIndexRoute
-  '/tenants/$tenantId/fuel/$fuelId': typeof AuthTenantsTenantIdFuelFuelIdRoute
   '/tenants/$tenantId/fuel/create': typeof AuthTenantsTenantIdFuelCreateRoute
   '/tenants/$tenantId/odometer/$odometerId': typeof AuthTenantsTenantIdOdometerOdometerIdRoute
   '/tenants/$tenantId/odometer/create': typeof AuthTenantsTenantIdOdometerCreateRoute
+  '/tenants/$tenantId/operation/create': typeof AuthTenantsTenantIdOperationCreateRoute
   '/tenants/$tenantId/service/$serviceId': typeof AuthTenantsTenantIdServiceServiceIdRoute
   '/tenants/$tenantId/service/create': typeof AuthTenantsTenantIdServiceCreateRoute
   '/tenants/$tenantId/transaction/$transactionId': typeof AuthTenantsTenantIdTransactionTransactionIdRoute
   '/tenants/$tenantId/transaction/create': typeof AuthTenantsTenantIdTransactionCreateRoute
   '/tenants/$tenantId/vehicles/create': typeof AuthTenantsTenantIdVehiclesCreateRoute
-  '/tenants/$tenantId/fuel': typeof AuthTenantsTenantIdFuelIndexRoute
+  '/tenants/$tenantId/fuel/': typeof AuthTenantsTenantIdFuelIndexRoute
   '/tenants/$tenantId/members': typeof AuthTenantsTenantIdMembersIndexRoute
   '/tenants/$tenantId/odometer': typeof AuthTenantsTenantIdOdometerIndexRoute
   '/tenants/$tenantId/operation': typeof AuthTenantsTenantIdOperationIndexRoute
@@ -234,10 +242,10 @@ export interface FileRoutesByTo {
   '/tenants': typeof AuthTenantsIndexRoute
   '/tenants/$tenantId/settings': typeof AuthTenantsTenantIdSettingsRoute
   '/tenants/$tenantId': typeof AuthTenantsTenantIdIndexRoute
-  '/tenants/$tenantId/fuel/$fuelId': typeof AuthTenantsTenantIdFuelFuelIdRoute
   '/tenants/$tenantId/fuel/create': typeof AuthTenantsTenantIdFuelCreateRoute
   '/tenants/$tenantId/odometer/$odometerId': typeof AuthTenantsTenantIdOdometerOdometerIdRoute
   '/tenants/$tenantId/odometer/create': typeof AuthTenantsTenantIdOdometerCreateRoute
+  '/tenants/$tenantId/operation/create': typeof AuthTenantsTenantIdOperationCreateRoute
   '/tenants/$tenantId/service/$serviceId': typeof AuthTenantsTenantIdServiceServiceIdRoute
   '/tenants/$tenantId/service/create': typeof AuthTenantsTenantIdServiceCreateRoute
   '/tenants/$tenantId/transaction/$transactionId': typeof AuthTenantsTenantIdTransactionTransactionIdRoute
@@ -263,12 +271,13 @@ export interface FileRoutesById {
   '/_auth/tenants/$tenantId': typeof AuthTenantsTenantIdRouteRouteWithChildren
   '/_auth/invitations/': typeof AuthInvitationsIndexRoute
   '/_auth/tenants/': typeof AuthTenantsIndexRoute
+  '/_auth/tenants/$tenantId/fuel': typeof AuthTenantsTenantIdFuelRouteRouteWithChildren
   '/_auth/tenants/$tenantId/settings': typeof AuthTenantsTenantIdSettingsRoute
   '/_auth/tenants/$tenantId/': typeof AuthTenantsTenantIdIndexRoute
-  '/_auth/tenants/$tenantId/fuel/$fuelId': typeof AuthTenantsTenantIdFuelFuelIdRoute
   '/_auth/tenants/$tenantId/fuel/create': typeof AuthTenantsTenantIdFuelCreateRoute
   '/_auth/tenants/$tenantId/odometer/$odometerId': typeof AuthTenantsTenantIdOdometerOdometerIdRoute
   '/_auth/tenants/$tenantId/odometer/create': typeof AuthTenantsTenantIdOdometerCreateRoute
+  '/_auth/tenants/$tenantId/operation/create': typeof AuthTenantsTenantIdOperationCreateRoute
   '/_auth/tenants/$tenantId/service/$serviceId': typeof AuthTenantsTenantIdServiceServiceIdRoute
   '/_auth/tenants/$tenantId/service/create': typeof AuthTenantsTenantIdServiceCreateRoute
   '/_auth/tenants/$tenantId/transaction/$transactionId': typeof AuthTenantsTenantIdTransactionTransactionIdRoute
@@ -293,18 +302,19 @@ export interface FileRouteTypes {
     | '/tenants/$tenantId'
     | '/invitations'
     | '/tenants'
+    | '/tenants/$tenantId/fuel'
     | '/tenants/$tenantId/settings'
     | '/tenants/$tenantId/'
-    | '/tenants/$tenantId/fuel/$fuelId'
     | '/tenants/$tenantId/fuel/create'
     | '/tenants/$tenantId/odometer/$odometerId'
     | '/tenants/$tenantId/odometer/create'
+    | '/tenants/$tenantId/operation/create'
     | '/tenants/$tenantId/service/$serviceId'
     | '/tenants/$tenantId/service/create'
     | '/tenants/$tenantId/transaction/$transactionId'
     | '/tenants/$tenantId/transaction/create'
     | '/tenants/$tenantId/vehicles/create'
-    | '/tenants/$tenantId/fuel'
+    | '/tenants/$tenantId/fuel/'
     | '/tenants/$tenantId/members'
     | '/tenants/$tenantId/odometer'
     | '/tenants/$tenantId/operation'
@@ -322,10 +332,10 @@ export interface FileRouteTypes {
     | '/tenants'
     | '/tenants/$tenantId/settings'
     | '/tenants/$tenantId'
-    | '/tenants/$tenantId/fuel/$fuelId'
     | '/tenants/$tenantId/fuel/create'
     | '/tenants/$tenantId/odometer/$odometerId'
     | '/tenants/$tenantId/odometer/create'
+    | '/tenants/$tenantId/operation/create'
     | '/tenants/$tenantId/service/$serviceId'
     | '/tenants/$tenantId/service/create'
     | '/tenants/$tenantId/transaction/$transactionId'
@@ -350,12 +360,13 @@ export interface FileRouteTypes {
     | '/_auth/tenants/$tenantId'
     | '/_auth/invitations/'
     | '/_auth/tenants/'
+    | '/_auth/tenants/$tenantId/fuel'
     | '/_auth/tenants/$tenantId/settings'
     | '/_auth/tenants/$tenantId/'
-    | '/_auth/tenants/$tenantId/fuel/$fuelId'
     | '/_auth/tenants/$tenantId/fuel/create'
     | '/_auth/tenants/$tenantId/odometer/$odometerId'
     | '/_auth/tenants/$tenantId/odometer/create'
+    | '/_auth/tenants/$tenantId/operation/create'
     | '/_auth/tenants/$tenantId/service/$serviceId'
     | '/_auth/tenants/$tenantId/service/create'
     | '/_auth/tenants/$tenantId/transaction/$transactionId'
@@ -456,6 +467,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthTenantsTenantIdSettingsRouteImport
       parentRoute: typeof AuthTenantsTenantIdRouteRoute
     }
+    '/_auth/tenants/$tenantId/fuel': {
+      id: '/_auth/tenants/$tenantId/fuel'
+      path: '/fuel'
+      fullPath: '/tenants/$tenantId/fuel'
+      preLoaderRoute: typeof AuthTenantsTenantIdFuelRouteRouteImport
+      parentRoute: typeof AuthTenantsTenantIdRouteRoute
+    }
     '/_auth/tenants/$tenantId/vehicles/': {
       id: '/_auth/tenants/$tenantId/vehicles/'
       path: '/vehicles'
@@ -500,10 +518,10 @@ declare module '@tanstack/react-router' {
     }
     '/_auth/tenants/$tenantId/fuel/': {
       id: '/_auth/tenants/$tenantId/fuel/'
-      path: '/fuel'
-      fullPath: '/tenants/$tenantId/fuel'
+      path: '/'
+      fullPath: '/tenants/$tenantId/fuel/'
       preLoaderRoute: typeof AuthTenantsTenantIdFuelIndexRouteImport
-      parentRoute: typeof AuthTenantsTenantIdRouteRoute
+      parentRoute: typeof AuthTenantsTenantIdFuelRouteRoute
     }
     '/_auth/tenants/$tenantId/vehicles/create': {
       id: '/_auth/tenants/$tenantId/vehicles/create'
@@ -540,6 +558,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthTenantsTenantIdServiceServiceIdRouteImport
       parentRoute: typeof AuthTenantsTenantIdRouteRoute
     }
+    '/_auth/tenants/$tenantId/operation/create': {
+      id: '/_auth/tenants/$tenantId/operation/create'
+      path: '/operation/create'
+      fullPath: '/tenants/$tenantId/operation/create'
+      preLoaderRoute: typeof AuthTenantsTenantIdOperationCreateRouteImport
+      parentRoute: typeof AuthTenantsTenantIdRouteRoute
+    }
     '/_auth/tenants/$tenantId/odometer/create': {
       id: '/_auth/tenants/$tenantId/odometer/create'
       path: '/odometer/create'
@@ -556,17 +581,10 @@ declare module '@tanstack/react-router' {
     }
     '/_auth/tenants/$tenantId/fuel/create': {
       id: '/_auth/tenants/$tenantId/fuel/create'
-      path: '/fuel/create'
+      path: '/create'
       fullPath: '/tenants/$tenantId/fuel/create'
       preLoaderRoute: typeof AuthTenantsTenantIdFuelCreateRouteImport
-      parentRoute: typeof AuthTenantsTenantIdRouteRoute
-    }
-    '/_auth/tenants/$tenantId/fuel/$fuelId': {
-      id: '/_auth/tenants/$tenantId/fuel/$fuelId'
-      path: '/fuel/$fuelId'
-      fullPath: '/tenants/$tenantId/fuel/$fuelId'
-      preLoaderRoute: typeof AuthTenantsTenantIdFuelFuelIdRouteImport
-      parentRoute: typeof AuthTenantsTenantIdRouteRoute
+      parentRoute: typeof AuthTenantsTenantIdFuelRouteRoute
     }
     '/_auth/tenants/$tenantId/vehicles/$vehicleId/': {
       id: '/_auth/tenants/$tenantId/vehicles/$vehicleId/'
@@ -578,19 +596,34 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthTenantsTenantIdFuelRouteRouteChildren {
+  AuthTenantsTenantIdFuelCreateRoute: typeof AuthTenantsTenantIdFuelCreateRoute
+  AuthTenantsTenantIdFuelIndexRoute: typeof AuthTenantsTenantIdFuelIndexRoute
+}
+
+const AuthTenantsTenantIdFuelRouteRouteChildren: AuthTenantsTenantIdFuelRouteRouteChildren =
+  {
+    AuthTenantsTenantIdFuelCreateRoute: AuthTenantsTenantIdFuelCreateRoute,
+    AuthTenantsTenantIdFuelIndexRoute: AuthTenantsTenantIdFuelIndexRoute,
+  }
+
+const AuthTenantsTenantIdFuelRouteRouteWithChildren =
+  AuthTenantsTenantIdFuelRouteRoute._addFileChildren(
+    AuthTenantsTenantIdFuelRouteRouteChildren,
+  )
+
 interface AuthTenantsTenantIdRouteRouteChildren {
+  AuthTenantsTenantIdFuelRouteRoute: typeof AuthTenantsTenantIdFuelRouteRouteWithChildren
   AuthTenantsTenantIdSettingsRoute: typeof AuthTenantsTenantIdSettingsRoute
   AuthTenantsTenantIdIndexRoute: typeof AuthTenantsTenantIdIndexRoute
-  AuthTenantsTenantIdFuelFuelIdRoute: typeof AuthTenantsTenantIdFuelFuelIdRoute
-  AuthTenantsTenantIdFuelCreateRoute: typeof AuthTenantsTenantIdFuelCreateRoute
   AuthTenantsTenantIdOdometerOdometerIdRoute: typeof AuthTenantsTenantIdOdometerOdometerIdRoute
   AuthTenantsTenantIdOdometerCreateRoute: typeof AuthTenantsTenantIdOdometerCreateRoute
+  AuthTenantsTenantIdOperationCreateRoute: typeof AuthTenantsTenantIdOperationCreateRoute
   AuthTenantsTenantIdServiceServiceIdRoute: typeof AuthTenantsTenantIdServiceServiceIdRoute
   AuthTenantsTenantIdServiceCreateRoute: typeof AuthTenantsTenantIdServiceCreateRoute
   AuthTenantsTenantIdTransactionTransactionIdRoute: typeof AuthTenantsTenantIdTransactionTransactionIdRoute
   AuthTenantsTenantIdTransactionCreateRoute: typeof AuthTenantsTenantIdTransactionCreateRoute
   AuthTenantsTenantIdVehiclesCreateRoute: typeof AuthTenantsTenantIdVehiclesCreateRoute
-  AuthTenantsTenantIdFuelIndexRoute: typeof AuthTenantsTenantIdFuelIndexRoute
   AuthTenantsTenantIdMembersIndexRoute: typeof AuthTenantsTenantIdMembersIndexRoute
   AuthTenantsTenantIdOdometerIndexRoute: typeof AuthTenantsTenantIdOdometerIndexRoute
   AuthTenantsTenantIdOperationIndexRoute: typeof AuthTenantsTenantIdOperationIndexRoute
@@ -602,14 +635,16 @@ interface AuthTenantsTenantIdRouteRouteChildren {
 
 const AuthTenantsTenantIdRouteRouteChildren: AuthTenantsTenantIdRouteRouteChildren =
   {
+    AuthTenantsTenantIdFuelRouteRoute:
+      AuthTenantsTenantIdFuelRouteRouteWithChildren,
     AuthTenantsTenantIdSettingsRoute: AuthTenantsTenantIdSettingsRoute,
     AuthTenantsTenantIdIndexRoute: AuthTenantsTenantIdIndexRoute,
-    AuthTenantsTenantIdFuelFuelIdRoute: AuthTenantsTenantIdFuelFuelIdRoute,
-    AuthTenantsTenantIdFuelCreateRoute: AuthTenantsTenantIdFuelCreateRoute,
     AuthTenantsTenantIdOdometerOdometerIdRoute:
       AuthTenantsTenantIdOdometerOdometerIdRoute,
     AuthTenantsTenantIdOdometerCreateRoute:
       AuthTenantsTenantIdOdometerCreateRoute,
+    AuthTenantsTenantIdOperationCreateRoute:
+      AuthTenantsTenantIdOperationCreateRoute,
     AuthTenantsTenantIdServiceServiceIdRoute:
       AuthTenantsTenantIdServiceServiceIdRoute,
     AuthTenantsTenantIdServiceCreateRoute:
@@ -620,7 +655,6 @@ const AuthTenantsTenantIdRouteRouteChildren: AuthTenantsTenantIdRouteRouteChildr
       AuthTenantsTenantIdTransactionCreateRoute,
     AuthTenantsTenantIdVehiclesCreateRoute:
       AuthTenantsTenantIdVehiclesCreateRoute,
-    AuthTenantsTenantIdFuelIndexRoute: AuthTenantsTenantIdFuelIndexRoute,
     AuthTenantsTenantIdMembersIndexRoute: AuthTenantsTenantIdMembersIndexRoute,
     AuthTenantsTenantIdOdometerIndexRoute:
       AuthTenantsTenantIdOdometerIndexRoute,
